@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* ===== CONTENT ===== */
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  width: 90%;
+  text-align: center;
+  padding: 30px 50px;
+  border-radius: 28px;
+
+  animation: containerFade 1.3s ease forwards;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  width: 400px;
+  animation: logoFloat 3s ease-in-out infinite;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  margin-top: 90px
+}
+
+/* DESKTOP HOVER */
+.logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 25px rgba(0, 255, 170, 0.8));
+}
+
+/* MOBILE TOUCH (ACTIVE STATE) */
+.logo:active {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 30px rgba(0, 255, 170, 1));
+}
+
+
+/* ===== TITLE ===== */
+.title {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.title span {
+  color: #00ffe1;
+}
+
+/* ===== SUBTITLE ===== */
+.subtitle {
+  font-size: 1.15rem;
+  color: #e5e5e5;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+
+/* ===== BUTTONS ===== */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.btn {
+  padding: 15px 38px;
+  font-size: 1rem;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+/* PRIMARY BUTTON */
+.btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #00ffe1, #00b3ff);
+  color: #000;
+  border: none;
+}
+
+.btn.primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(0, 255, 225, 0.45);
+}
+
+/* OUTLINE BUTTON */
+.btn.outline {
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.btn.outline:hover {
+  background: #ffffff;
+  color: #000;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes containerFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .content {
+    padding: 40px 25px;
+  }
+
+  .logo {
+    width: 200px;
+  }
+
+  .title {
+    font-size: 2.1rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .slogan {
+    width: 190px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
